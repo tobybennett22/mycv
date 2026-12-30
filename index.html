@@ -1,64 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toby Bennett | Web Developer &amp; IT Professional</title>
+  <meta name="description" content="Portfolio of Toby Bennett, web developer and IT professional. Projects, skills, and contact details." />
+  <meta name="author" content="Toby Bennett" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="canonical" href="https://my-business-1350.web.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Toby Bennett | Web Developer &amp; IT Professional" />
+  <meta property="og:description" content="Portfolio of Toby Bennett, web developer and IT professional." />
+  <meta property="og:url" content="https://my-business-1350.web.app/" />
+  <meta property="og:image" content="https://my-business-1350.web.app/og.jpg" />
+  <meta property="og:image:alt" content="Toby Bennett portfolio with a moon against a star field" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Toby Bennett | Web Developer &amp; IT Professional" />
+  <meta name="twitter:description" content="Portfolio of Toby Bennett, web developer and IT professional." />
+  <meta name="twitter:image" content="https://my-business-1350.web.app/og.jpg" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://use.typekit.net/jmk3xov.css" />
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
 
-  <canvas id="bg"></canvas>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="#main">Toby Bennett</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
+  <main id="main" tabindex="-1">
+    <section class="hero panel" aria-labelledby="hero-title">
+      <p class="eyebrow">Web developer &amp; IT professional</p>
+      <h1 id="hero-title">Toby Bennett</h1>
+      <p class="hero-copy">Tech makes me tick.</p>
+      <p class="hero-copy">A space-themed portfolio of web and IT work.</p>
+      <div class="hero-actions">
+        <a class="btn-link btn-primary" href="#projects">View projects</a>
+        <a class="btn-link btn-secondary" href="#contact">Get in touch</a>
+      </div>
+    </section>
 
-    <header>
-      <h1>Toby Bennett</h1>
-      <p>🚀 Welcome to my Portfolio</p>
-    </header>
-
-    <blockquote>
-      <p>Tech makes me tick</p>
-    </blockquote>
-
-    <section class="full-width-section" id="projects-section">
-      <h2>🚀 Featured Projects &amp; AI Insights</h2>
-      <p style="margin-bottom: 1.5rem; color: #cfd8dc;">
-        Dynamically loaded from Firestore with AI-generated architecture breakdowns, estimated build timelines, and
-        verified tech stacks.
-      </p>
-      <div id="projects-container" class="projects-grid">
-        <div class="project-loading">
-          <div class="spinner"></div>
-          <p>Loading projects from Firebase Firestore...</p>
+    <section id="about" class="panel" aria-labelledby="about-title">
+      <div class="about-grid">
+        <img
+          class="portrait"
+          src="/images/toby-bennett.jpg"
+          width="320"
+          height="331"
+          alt="Portrait of Toby Bennett"
+        />
+        <div>
+          <h2 id="about-title">About</h2>
+          <p>
+            <!-- TODO(Toby): replace this placeholder with a short bio in your own words. Do not leave this note on the live site. -->
+            <strong>TODO:</strong> Add a short professional bio covering your current focus, the kind of work you want, and where you are based.
+          </p>
+          <p>
+            The background is a moon, star field, and deep-sky scene.
+          </p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>📬 Connect With Me</h2>
-      <p>
-        Interested in collaborating, discussing IT infrastructure, or exploring web development projects?
+    <section id="projects" class="panel" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <p class="section-lead">
+        Selected projects and live sites.
       </p>
-      <p>
-        📧 <strong>Email:</strong> <a href="mailto:tobybennett22@gmail.com"
-          style="color: #64b5f6;">tobybennett22@gmail.com</a><br>
-        💼 <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/toby-bennett-" target="_blank"
-          rel="noopener noreferrer" style="color: #64b5f6;">linkedin.com/in/toby-bennett-</a>
-      </p>
-      <div
-        style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.8rem; color: #546e7a; display: flex; justify-content: space-between; align-items: center;">
-        <span>&copy; Toby Bennett &bull; Cloud &amp; Web Infrastructure</span>
-        <a href="/admin.html" title="Portfolio Manager (Ctrl+Shift+A)"
-          style="color: #37474f; font-size: 0.85rem; text-decoration: none;">🔒</a>
+      <div id="projects-container" class="projects-grid">
+        <div class="project-loading" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading projects…</p>
+        </div>
       </div>
+    </section>
+
+    <section id="skills" class="panel" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <p class="section-lead">
+        <!-- TODO(Toby): replace this list with skills you want to claim, and remove anything that does not belong. -->
+        Technologies used on this portfolio. <strong>TODO:</strong> add the rest of your verified skills.
+      </p>
+      <ul class="skills-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Three.js</li>
+        <li>Firebase Hosting</li>
+        <li>Cloud Firestore</li>
+        <li>Vite</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="panel" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Interested in collaborating or discussing web and IT work?</p>
+      <ul class="contact-list">
+        <li>
+          <span>Email</span>
+          <a href="mailto:tobybennett22@gmail.com">tobybennett22@gmail.com</a>
+        </li>
+        <li>
+          <span>LinkedIn</span>
+          <a href="https://www.linkedin.com/in/toby-bennett-" target="_blank" rel="noopener noreferrer">linkedin.com/in/toby-bennett-</a>
+        </li>
+        <li>
+          <span>GitHub</span>
+          <a href="https://github.com/tobybennett22" target="_blank" rel="noopener noreferrer">github.com/tobybennett22</a>
+        </li>
+      </ul>
+      <p class="todo-note">
+        <!-- TODO(Toby): add any other public contact channels you want listed. -->
+        <strong>TODO:</strong> add any other contact details you want public.
+      </p>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <p>&copy; Toby Bennett</p>
+    <a href="/admin.html">Admin</a>
+  </footer>
 
   <script type="module" src="/main.js"></script>
 </body>
-
 </html>

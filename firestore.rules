@@ -1,0 +1,94 @@
+rules_version = '2';
+
+// Prototype rules for Toby Bennett's public portfolio.
+// Public visitors may read published project and asset records.
+// Writes require a verified admin Google account.
+// Review and deploy these rules in the Firebase console before relying on them.
+// TODO(Toby): confirm the admin email, or replace it with your Firebase Auth UID.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'tobybennett22@gmail.com';
+    }
+
+    function isBoundedString(value, maxLen) {
+      return value is string && value.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || isBoundedString(data[field], maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalNumber(data, field) {
+      return !(field in data) || data[field] is number;
+    }
+
+    function isOptionalUrl(data, field) {
+      return !(field in data)
+        || data[field] == ''
+        || (data[field] is string
+            && data[field].size() <= 500
+            && data[field].matches('^https://.*'));
+    }
+
+    function isValidProject() {
+      let data = request.resource.data;
+      return data.keys().hasOnly([
+          'title', 'tagline', 'description', 'category', 'duration',
+          'techStack', 'aiAnalysis', 'githubUrl', 'liveUrl', 'appHostedUrl',
+          'customDomain', 'order', 'visible', 'featured'
+        ])
+        && isBoundedString(data.title, 120)
+        && data.title.size() > 0
+        && isOptionalString(data, 'tagline', 240)
+        && isOptionalString(data, 'description', 2000)
+        && isOptionalString(data, 'category', 80)
+        && isOptionalString(data, 'duration', 40)
+        && isOptionalString(data, 'aiAnalysis', 2000)
+        && isOptionalUrl(data, 'githubUrl')
+        && isOptionalUrl(data, 'liveUrl')
+        && isOptionalUrl(data, 'appHostedUrl')
+        && isOptionalUrl(data, 'customDomain')
+        && isOptionalBool(data, 'visible')
+        && isOptionalBool(data, 'featured')
+        && isOptionalNumber(data, 'order')
+        && (!('techStack' in data) || (data.techStack is list && data.techStack.size() <= 20));
+    }
+
+    function isValidAsset() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['url', 'fileName', 'type', 'name'])
+        && isOptionalUrl(data, 'url')
+        && isOptionalString(data, 'fileName', 120)
+        && isOptionalString(data, 'type', 40)
+        && isOptionalString(data, 'name', 80);
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidProject();
+      allow delete: if isAdmin();
+    }
+
+    match /assets/{assetId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidAsset();
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

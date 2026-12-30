@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// Public files may be downloaded by URL. Directory listing is denied.
+// Uploads and deletes require the verified admin account.
+// TODO(Toby): confirm the admin email before deploying these rules.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'tobybennett22@gmail.com';
+    }
+
+    match /{allPaths=**} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
