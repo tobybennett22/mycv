@@ -1,0 +1,176 @@
+:root {
+  --bg-dark: #0a0d14;
+  --card-bg: rgba(18, 24, 38, 0.94);
+  --card-border: rgba(159, 208, 255, 0.28);
+  --text-main: #f4f7fb;
+  --text-muted: #d5deea;
+  --danger-color: #ff8a80;
+  font-family: brandon-grotesque, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 2rem;
+}
+
+h1, h2 { font-family: elevon, "Segoe UI", sans-serif; margin: 0; }
+
+.user-panel, .actions-group, .controls-bar, .modal-actions, .checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.controls-bar { justify-content: space-between; margin-bottom: 1.25rem; }
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #4da3ea;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary { background: #1565c0; color: #fff; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid rgba(255,255,255,0.24); }
+.btn-danger { background: rgba(244,67,54,0.18); color: #ffcdd2; border: 1px solid rgba(244,67,54,0.4); }
+
+#auth-view, #denied-view {
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+  align-items: center;
+}
+
+.auth-card, .modal-card, .projects-table-container {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+.auth-card { padding: 2.5rem 2rem; max-width: 460px; text-align: center; }
+.auth-card p, .muted, .controls-bar p { color: var(--text-muted); }
+.auth-error { color: var(--danger-color); }
+.google-btn { background: #fff; color: #222; width: 100%; margin-top: 1.25rem; }
+.pad { padding: 1.5rem; text-align: center; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 70px 2fr 1fr 1fr 1.2fr 140px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.header-row {
+  background: rgba(0,0,0,0.28);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.project-title-cell strong { display: block; }
+.project-title-cell span, .link-badge { color: var(--text-muted); }
+.link-badge { color: #9fd0ff; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card {
+  width: min(650px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 1.5rem;
+}
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 0.35rem; color: var(--text-muted); }
+.form-control {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #fff;
+  font: inherit;
+}
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+#toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  background: #1565c0;
+  color: #fff;
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  .project-row, .form-grid { grid-template-columns: 1fr; }
+  .header-row { display: none; }
+}
